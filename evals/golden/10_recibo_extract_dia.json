@@ -1,0 +1,12 @@
+{
+  "id": "10_recibo_extract_dia",
+  "question": "Extrae los datos del recibo 5 (DIA del 29/11) y dime el total y cuántos items tiene.",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "48[.,]53",
+    "18"
+  ],
+  "notes": "T23 structured output sobre OCR real: recibo 5 (DIA 29/11) total 48,53 €, 18 items."
+}

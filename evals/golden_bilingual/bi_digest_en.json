@@ -1,0 +1,16 @@
+{
+  "id": "bi_digest_en",
+  "flow": "digest",
+  "expect_lang": "en",
+  "question": "Give me today's morning digest.",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "350[.,]1",
+    "leche",
+    "(?i:stock bajo|low stock)",
+    "(?i:week|semana)"
+  ],
+  "notes": "Flujo digest EN: mismos datos (350,10 EUR, leche) respondidos en ingles."
+}

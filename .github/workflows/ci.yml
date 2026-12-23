@@ -1,0 +1,58 @@
+name: CI
+
+"on":
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install test & docs dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install pytest Pillow -r docs/requirements.txt
+
+      - name: Shell syntax
+        run: |
+          bash -n install.sh quickstart.sh verify.sh \
+            deploy/bin/grocerclaw deploy/backup_nightly.sh \
+            deploy/sandbox_bootstrap.sh deploy/sandbox/bootstrap_remote.sh \
+            deploy/sandbox/wrapper-grocerclaw
+
+      - name: Prompt audit gate
+        run: python deploy/audit_prompts.py --check
+
+      - name: Pytest
+        run: python -m pytest -q
+
+      - name: Local CLI verification
+        run: bash verify.sh
+
+      - name: Docs build (strict)
+        run: mkdocs build --strict
+
+      - name: Smoke (demo init + doctor)
+        working-directory: /tmp
+        env:
+          PYTHONPATH: ${{ github.workspace }}
+          HOME: /tmp/gc-home
+        run: |
+          rm -rf /tmp/gc-demo /tmp/gc-home
+          mkdir -p /tmp/gc-home
+          python -m grocerclaw init --demo --force -d /tmp/gc-demo
+          python -m grocerclaw doctor

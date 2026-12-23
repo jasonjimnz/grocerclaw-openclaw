@@ -1,0 +1,14 @@
+# syntax=docker/dockerfile:1
+# T45 — OPCIONAL (NO se construye por defecto; pesado ~decenas de GB):
+# vLLM con un modelo local tipo NVFP4 para el perfil `vllm` del compose.
+# Uso (solo con GPU NVIDIA + nvidia-container-toolkit):
+#   docker compose --profile vllm build vllm     # requiere descomentar build en compose.yaml
+#   docker compose --profile vllm up
+# o directamente con la imagen oficial:
+#   docker compose --profile vllm up vllm
+FROM vllm/vllm-openai:latest
+ARG MODEL=nvidia/Qwen3.8-27B-NVFP4
+ENV VLLM_MODEL=${MODEL}
+# El modelo se descarga al arrancar (HF cache); monta ~/.cache/huggingface.
+ENTRYPOINT ["python3", "-m", "vllm.entrypoints.openai.api_server"]
+CMD ["--model", "nvidia/Qwen3.8-27B-NVFP4", "--served-model-name", "nvidia/Qwen3.8-27B-NVFP4", "--host", "0.0.0.0", "--port", "8000"]

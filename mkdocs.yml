@@ -1,0 +1,109 @@
+site_name: GrocerClaw
+site_description: Private, local-first OpenClaw agent for groceries and household management — deterministic JSON CLI, 9 bilingual skills, mobile PWA, and NVIDIA OpenShell sandbox isolation.
+site_author: Jason Jiménez Cruz
+site_url: https://jasonjimnz.github.io/grocerclaw-openclaw/
+repo_name: jasonjimnz/grocerclaw-openclaw
+repo_url: https://github.com/jasonjimnz/grocerclaw-openclaw
+edit_uri: edit/main/docs/
+
+copyright: Copyright &copy; 2026 Jason Jiménez Cruz — MIT License
+
+theme:
+  name: material
+  language: en
+  logo: assets/cover.png
+  favicon: assets/cover.png
+  features:
+    - navigation.tabs
+    - navigation.tabs.sticky
+    - navigation.sections
+    - navigation.indexes
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.code.annotate
+    - content.tabs.link
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - abbr
+  - admonition
+  - attr_list
+  - def_list
+  - footnotes
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - pymdownx.highlight:
+      anchor_linenums: true
+      line_spans: __span
+      pygments_lang_class: true
+  - pymdownx.inlinehilite
+  - pymdownx.keys
+  - pymdownx.snippets
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.tasklist:
+      custom_checkbox: true
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/jasonjimnz/grocerclaw-openclaw
+  alternate:
+    - name: English
+      link: ./
+      lang: en
+    - name: Español
+      link: es/
+      lang: es
+
+nav:
+  - Home:
+      - Overview: index.md
+      - Quickstart (60s): getting-started/quickstart.md
+      - Installation & Deployment: getting-started/installation.md
+  - Architecture:
+      - System Design & Data Model: architecture/index.md
+  - Features:
+      - CLI Reference: features/cli-reference.md
+      - OpenClaw Skills (9): features/skills.md
+      - Mobile PWA & Family Mode: features/pwa-family.md
+  - Security & OpenShell:
+      - OpenShell Sandbox & Privacy: security/openshell.md
+  - Operations:
+      - Evals, Audit & Backups: operations/evals-backup.md
+      - Prompt Audit Report: auditoria_prompts.md
+  - Español:
+      - Inicio: es/index.md
+      - Inicio rápido e instalación: es/inicio-rapido.md
+      - Arquitectura y bilingüismo: es/arquitectura.md
+      - Referencia CLI, Skills y PWA: es/referencia-cli.md
+      - Seguridad y OpenShell: es/seguridad-openshell.md
+      - Evals, auditoría y backups: es/operacion-evals.md

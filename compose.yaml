@@ -1,0 +1,90 @@
+# GrocerClaw with Docker Compose (run from repository root):
+#   docker compose build
+#   docker compose run --rm agent grocerclaw doctor --json
+#   docker compose run --rm agent grocerclaw init --demo
+#   docker compose --profile demo up
+#   docker compose --profile vllm up     # requiere GPU NVIDIA (no se construye por defecto)
+# Nota: los volúmenes bind viven en ./docker/volumes/; si Docker los crea como
+# root, ejecuta antes: ./docker/prepare-volumes.sh (o chmod 777 en esas carpetas).
+name: grocerclaw
+
+services:
+  agent:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.agent
+    image: grocerclaw-agent:local
+    environment:
+      GROCERCLAW_DB: /home/grocer/.grocerclaw/data/grocerclaw.db
+      GROCERCLAW_LLM_URL: ${GROCERCLAW_LLM_URL:-http://host.docker.internal:7000/v1}
+      GROCERCLAW_LLM_MODEL: ${GROCERCLAW_LLM_MODEL:-nvidia/Qwen3.8-27B-NVFP4}
+      GROCERCLAW_LLM_TIMEOUT: ${GROCERCLAW_LLM_TIMEOUT:-120}
+      GROCERCLAW_LLM_STRUCTURED: ${GROCERCLAW_LLM_STRUCTURED:-1}
+      GROCERCLAW_SKILLS_DIR: /home/grocer/.openclaw/workspace/skills
+      GROCERCLAW_TELEGRAM_BOT_TOKEN: ${GROCERCLAW_TELEGRAM_BOT_TOKEN:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./docker/volumes/agent-data:/home/grocer/.grocerclaw
+      - ./docker/volumes/openclaw-workspace:/home/grocer/.openclaw/workspace
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "grocerclaw doctor --json | python3 -c 'import json,sys; d=json.load(sys.stdin); raise SystemExit(0 if d.get(\"verdict\") in (\"ok\",\"ok_with_warnings\") else 1)'"
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    command: ["grocerclaw", "doctor", "--json"]
+
+  vllm:
+    profiles: ["vllm"]
+    image: vllm/vllm-openai:latest
+    # Alternativa reproducible (opcional, pesada): descomenta build y usa Dockerfile.vllm-optional
+    # build:
+    #   context: .
+    #   dockerfile: docker/Dockerfile.vllm-optional
+    command:
+      - "--model"
+      - "${GROCERCLAW_LLM_MODEL:-nvidia/Qwen3.8-27B-NVFP4}"
+      - "--served-model-name"
+      - "${GROCERCLAW_LLM_MODEL:-nvidia/Qwen3.8-27B-NVFP4}"
+      - "--host"
+      - "0.0.0.0"
+      - "--port"
+      - "8000"
+    environment:
+      HF_TOKEN: ${HF_TOKEN:-}
+    volumes:
+      - ${HOME}/.cache/huggingface:/root/.cache/huggingface
+    ports:
+      - "8000:8000"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  demo:
+    profiles: ["demo"]
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.agent
+    image: grocerclaw-agent:local
+    entrypoint: ["/usr/local/bin/grocerclaw-demo-entrypoint"]
+    environment:
+      GROCERCLAW_DB: /home/grocer/.grocerclaw/data/demo.db
+      GROCERCLAW_LLM_URL: ${GROCERCLAW_LLM_URL:-http://host.docker.internal:7000/v1}
+      GROCERCLAW_LLM_MODEL: ${GROCERCLAW_LLM_MODEL:-nvidia/Qwen3.8-27B-NVFP4}
+      GROCERCLAW_LLM_STRUCTURED: "0"
+      GROCERCLAW_SKILLS_DIR: /home/grocer/.openclaw/workspace/skills
+      GROCERCLAW_TELEGRAM_BOT_TOKEN: ${GROCERCLAW_TELEGRAM_BOT_TOKEN:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./docker/volumes/demo-data:/home/grocer/.grocerclaw
+      - ./docker/volumes/demo-workspace:/home/grocer/.openclaw/workspace
+    ports:
+      - "18789:18789"

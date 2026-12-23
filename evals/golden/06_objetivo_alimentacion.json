@@ -1,0 +1,14 @@
+{
+  "id": "06_objetivo_alimentacion",
+  "question": "¿Cómo va mi objetivo de Alimentación de este mes?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "335[.,]84",
+    "300",
+    "35[.,]84",
+    "111[.,]9"
+  ],
+  "notes": "goal status Alimentacion (refresco Ciclo 2): 335,84/300 EUR (111,9 %, superado), restante -35,84 EUR."
+}

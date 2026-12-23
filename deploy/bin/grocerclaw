@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# GrocerClaw CLI wrapper: invokes the deterministic JSON CLI with the runtime DB.
+set -euo pipefail
+RUNTIME="${GROCERCLAW_RUNTIME:-$HOME/.grocerclaw/runtime}"
+export PYTHONPATH="$RUNTIME${PYTHONPATH:+:$PYTHONPATH}"
+exec python3 -m grocerclaw.cli --db "${GROCERCLAW_DB:-$RUNTIME/data/grocerclaw.db}" "$@"

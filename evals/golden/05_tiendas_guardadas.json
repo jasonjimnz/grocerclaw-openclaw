@@ -1,0 +1,15 @@
+{
+  "id": "05_tiendas_guardadas",
+  "question": "¿Qué tiendas tengo guardadas?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "Mercadona",
+    "Lidl",
+    "Carrefour",
+    "Dia",
+    "Alcampo"
+  ],
+  "notes": "stores list: Mercadona, Lidl, Carrefour, Dia, Alcampo (+ Ahorramas de T26)."
+}

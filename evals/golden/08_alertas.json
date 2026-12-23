@@ -1,0 +1,14 @@
+{
+  "id": "08_alertas",
+  "question": "¿Qué alertas tengo ahora mismo?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "leche",
+    "(presupuesto|objetivo|semanal)",
+    "(stock bajo|queda poco)",
+    "18[.,]75"
+  ],
+  "notes": "alerts: budget semanal exceeded, leche caduca, stock bajo, price_change tomate +18,75 %."
+}

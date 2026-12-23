@@ -1,0 +1,16 @@
+{
+  "id": "bi_digest_es",
+  "flow": "digest",
+  "expect_lang": "es",
+  "question": "¿Me haces el digest matinal de hoy?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "350[.,]1",
+    "leche",
+    "(Stock bajo|stock bajo)",
+    "Semana"
+  ],
+  "notes": "Flujo digest ES: presupuesto Hogar 350,10 EUR; leche; Stock bajo; Semana."
+}

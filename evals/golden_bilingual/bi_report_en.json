@@ -1,0 +1,16 @@
+{
+  "id": "bi_report_en",
+  "flow": "report",
+  "expect_lang": "en",
+  "question": "Give me the monthly report for December.",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "301[.,]57",
+    "48[.,]53",
+    "(Lidl|Dia)",
+    "alimentaci"
+  ],
+  "notes": "Flujo reporte EN: mismo informe de diciembre 301,57 EUR / noviembre 48,53."
+}

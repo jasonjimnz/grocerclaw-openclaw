@@ -1,0 +1,14 @@
+{
+  "id": "09_digest",
+  "question": "¿Me haces el digest matinal de hoy?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "350[.,]1",
+    "leche",
+    "(Stock bajo|stock bajo)",
+    "Semana"
+  ],
+  "notes": "digest morning (refresco Ciclo 2): presupuesto global Hogar gastado 350,10 EUR; leche caducada 19/12; secciones Semana y Stock bajo."
+}

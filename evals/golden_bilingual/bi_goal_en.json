@@ -1,0 +1,15 @@
+{
+  "id": "bi_goal_en",
+  "flow": "goal",
+  "expect_lang": "en",
+  "question": "How is my Alimentación goal doing this month?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "335[.,]84",
+    "300",
+    "(35[.,]84|111[.,]9)"
+  ],
+  "notes": "Flujo gasto+objetivo EN: mismo objetivo Alimentacion 335,84/300 EUR."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "04_inventario_tomate",
+  "question": "¿Cuánto tomate tengo en casa?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "tomate",
+    "6([.,]0)?\\s*kg"
+  ],
+  "notes": "Inventario: tomate 6 kg (tras T19 y T26 revertido)."
+}

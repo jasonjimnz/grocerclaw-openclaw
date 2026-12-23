@@ -1,0 +1,14 @@
+{
+  "id": "bi_receipt_en",
+  "flow": "receipt",
+  "expect_lang": "en",
+  "question": "Extract the data from receipt 5 (DIA from 29/11) and tell me the total and how many items it has.",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "48[.,]53",
+    "\\b18\\b"
+  ],
+  "notes": "Flujo recibo EN: mismo recibo 5 DIA, total 48,53 EUR y 18 items."
+}

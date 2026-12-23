@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Wrapper de GrocerClaw dentro de la sandbox OpenShell `grocerclaw` (T42).
+# - runtime en /sandbox/grocerclaw-runtime (subido por sandbox_bootstrap.sh)
+# - tesseract + PIL portables en /sandbox/vendor/tesseract (sin tocar /usr)
+# - `receipt extract` usa un proxy loopback node→vLLM (node es binario
+#   permitido por la política OpenShell; no se amplía la política de red)
+set -euo pipefail
+RUNTIME="${GROCERCLAW_RUNTIME:-/sandbox/grocerclaw-runtime}"
+VENDOR="${GROCERCLAW_VENDOR:-/sandbox/vendor/tesseract}"
+export PYTHONPATH="$RUNTIME:$VENDOR/python${PYTHONPATH:+:$PYTHONPATH}"
+export PATH="$VENDOR/bin:$PATH"
+export LD_LIBRARY_PATH="$VENDOR/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export TESSDATA_PREFIX="$VENDOR/tessdata"
+PROXY_PID=""
+READY_FILE=""
+cleanup() {
+  if [ -n "$PROXY_PID" ] && kill -0 "$PROXY_PID" 2>/dev/null; then
+    kill "$PROXY_PID" 2>/dev/null || true
+    wait "$PROXY_PID" 2>/dev/null || true
+  fi
+  [ -n "$READY_FILE" ] && rm -f "$READY_FILE"
+}
+trap cleanup EXIT
+if [ "${1:-}" = "receipt" ] && [ "${2:-}" = "extract" ]; then
+  READY_FILE="$(mktemp /tmp/grocerclaw-proxy-XXXXXX)"
+  /usr/local/bin/node "$RUNTIME/bin/vllm-proxy.mjs" \
+    "${GROCERCLAW_VLLM_HOST:-127.0.0.1}" "${GROCERCLAW_VLLM_PORT:-8000}" \
+    "$READY_FILE" >/dev/null 2>&1 &
+  PROXY_PID=$!
+  for _ in $(seq 1 60); do
+    [ -s "$READY_FILE" ] && break
+    sleep 0.05
+  done
+  if [ ! -s "$READY_FILE" ]; then
+    echo "vllm-proxy no arrancó" >&2
+    exit 1
+  fi
+  PORT="$(cat "$READY_FILE")"
+  export http_proxy="http://127.0.0.1:$PORT" HTTP_PROXY="http://127.0.0.1:$PORT"
+  export no_proxy="" NO_PROXY=""
+fi
+exec python3 -m grocerclaw.cli --db "${GROCERCLAW_DB:-$RUNTIME/data/grocerclaw.db}" "$@"

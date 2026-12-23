@@ -1,0 +1,70 @@
+# syntax=docker/dockerfile:1
+# T45 — imagen del agente GrocerClaw: Python 3.12 + tesseract (spa/eng) +
+# Node 24 / OpenClaw + runtime CLI + skills + SOUL/AGENTS. Usuario no-root.
+FROM node:24-slim AS node-dist
+
+FROM python:3.12-slim
+ENV DEBIAN_FRONTEND=noninteractive \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/home/grocer \
+    GROCERCLAW_RUNTIME=/opt/grocerclaw/runtime \
+    GROCERCLAW_DB=/home/grocer/.grocerclaw/data/grocerclaw.db \
+    GROCERCLAW_SKILLS_DIR=/home/grocer/.openclaw/workspace/skills \
+    GROCERCLAW_LLM_STRUCTURED=1 \
+    PATH=/home/grocer/.local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+RUN apt-get update -qq \
+ && apt-get install -y -qq --no-install-recommends \
+      tesseract-ocr tesseract-ocr-spa tesseract-ocr-eng \
+      ca-certificates curl libstdc++6 \
+ && rm -rf /var/lib/apt/lists/*
+
+# Node 24 + npm desde la imagen oficial (para OpenClaw y el gateway)
+COPY --from=node-dist /usr/local/bin/node /usr/local/bin/node
+COPY --from=node-dist /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
+RUN ln -sf /usr/local/lib/node_modules/npm/bin/npm-cli.js /usr/local/bin/npm \
+ && ln -sf /usr/local/lib/node_modules/npm/bin/npx-cli.js /usr/local/bin/npx
+
+# OpenClaw (CLI del agente; la CLI de GrocerClaw no depende de él)
+RUN npm install -g openclaw@2026.12.14 --no-fund --no-audit
+
+# Usuario no-root (HOME=/home/grocer; los volúmenes del compose van a su home)
+RUN useradd --create-home --uid 10001 --shell /bin/bash grocer \
+ && mkdir -p /opt/grocerclaw/runtime/bin /opt/grocerclaw/workspace/skills \
+             /home/grocer/.grocerclaw/data /home/grocer/.openclaw/workspace/skills
+
+# Código del dominio + skills + persona (en /opt, fuera de los volúmenes)
+COPY grocerclaw/ /opt/grocerclaw/runtime/grocerclaw/
+COPY skills/ /opt/grocerclaw/skills/
+COPY deploy/SOUL.md deploy/AGENTS.md /opt/grocerclaw/
+COPY docker/entrypoint.sh /usr/local/bin/grocerclaw-entrypoint
+COPY docker/demo-entrypoint.sh /usr/local/bin/grocerclaw-demo-entrypoint
+COPY docker/seed-runtime.sh /usr/local/bin/grocerclaw-seed
+
+# Wrapper + skills adaptadas al path del contenedor + persona + permisos
+RUN set -euo pipefail \
+ && printf '%s\n' \
+      '#!/usr/bin/env bash' \
+      'set -euo pipefail' \
+      'RUNTIME="${GROCERCLAW_RUNTIME:-/opt/grocerclaw/runtime}"' \
+      'export PYTHONPATH="$RUNTIME${PYTHONPATH:+:$PYTHONPATH}"' \
+      'exec python3 -m grocerclaw.cli --db "${GROCERCLAW_DB:-$HOME/.grocerclaw/data/grocerclaw.db}" "$@"' \
+      > /opt/grocerclaw/runtime/bin/grocerclaw \
+ && chmod +x /opt/grocerclaw/runtime/bin/grocerclaw \
+ && ln -sf /opt/grocerclaw/runtime/bin/grocerclaw /usr/local/bin/grocerclaw \
+ && chmod +x /usr/local/bin/grocerclaw-entrypoint /usr/local/bin/grocerclaw-demo-entrypoint /usr/local/bin/grocerclaw-seed \
+ && for s in /opt/grocerclaw/skills/*/SKILL.md; do \
+      name="$(basename "$(dirname "$s")")"; \
+      mkdir -p "/opt/grocerclaw/workspace/skills/$name"; \
+      cp "$s" "/opt/grocerclaw/workspace/skills/$name/SKILL.md"; \
+    done \
+ && cp /opt/grocerclaw/SOUL.md /opt/grocerclaw/AGENTS.md /opt/grocerclaw/workspace/ \
+ && chmod -R a+rX /opt/grocerclaw \
+ && chown -R grocer:grocer /home/grocer/.grocerclaw /home/grocer/.openclaw
+
+USER grocer
+WORKDIR /home/grocer
+ENTRYPOINT ["/usr/local/bin/grocerclaw-entrypoint"]
+# Por defecto: doctor JSON (el compose/run puede pasar `grocerclaw ...` u `openclaw ...`)
+CMD ["grocerclaw", "doctor", "--json"]

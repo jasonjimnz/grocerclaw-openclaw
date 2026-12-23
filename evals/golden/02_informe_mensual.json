@@ -1,0 +1,14 @@
+{
+  "id": "02_informe_mensual",
+  "question": "Hazme el informe mensual de diciembre.",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "301[.,]57",
+    "48[.,]53",
+    "(Lidl|Dia)",
+    "alimentaci"
+  ],
+  "notes": "F3 + T21b (refresco Ciclo 2): diciembre 301,57 EUR (38 gastos, fecha de compra efectiva); noviembre 48,53 EUR; desglose por tienda/categoria (Lidl 145,58, Dia 121,14, alimentacion 277,78)."
+}

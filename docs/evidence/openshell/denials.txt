@@ -1,0 +1,21 @@
+# Sanitized OpenShell direct block checks (private LAN IP redacted to RFC 5737 198.51.100.10)
+## egress https://example.com
+
+HTTP:000curl: (56) CONNECT tunnel failed, response 403
+NemoClaw is attempting to enable OpenShell OCSF JSON audit logs for sandbox 'grocerclaw' (ocsf_json_enabled=true). Set NEMOCLAW_NO_AUTO_AUDIT_LOGS=1 to opt out.
+nemoclaw: recent network policy denial detected for example.com:443 inside sandbox 'grocerclaw'.
+  The sandbox's egress policy blocked this request; the tool above only saw the proxy's 403.
+  See the denied flow:    nemoclaw grocerclaw logs --tail 50
+  Review applied presets: nemoclaw grocerclaw policy list
+  Allow the host:         nemoclaw grocerclaw policy add <preset>
+  Silence this hint:      export NEMOCLAW_NO_POLICY_HINT=1
+
+## egress http://198.51.100.10:7001
+
+HTTP:403
+
+## escritura /etc/pwned
+
+WRITE_EXIT=2
+cat: /etc/pwned: No such file or directory
+sh: 1: cannot create /etc/pwned: Permission denied

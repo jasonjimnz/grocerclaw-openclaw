@@ -1,0 +1,133 @@
+[
+  {
+    "slug": "expenses",
+    "name": "expenses",
+    "categories": [
+      "finance",
+      "productivity"
+    ],
+    "topics": [
+      "groceries",
+      "budgeting",
+      "alerts",
+      "digest"
+    ],
+    "version": "1.0.0",
+    "description": "Track household expenses, budgets, alerts and the morning digest."
+  },
+  {
+    "slug": "inventory",
+    "name": "inventory",
+    "categories": [
+      "productivity",
+      "lifestyle"
+    ],
+    "topics": [
+      "stock",
+      "expiry",
+      "fridge"
+    ],
+    "version": "1.0.0",
+    "description": "Track home inventory, stock thresholds and expiring items with suggestions."
+  },
+  {
+    "slug": "receipts",
+    "name": "receipts",
+    "categories": [
+      "finance"
+    ],
+    "topics": [
+      "ocr",
+      "budget",
+      "household"
+    ],
+    "version": "1.0.0",
+    "description": "Process receipt photos with OCR, LLM extraction, confirmation and itemized apply."
+  },
+  {
+    "slug": "reports",
+    "name": "reports",
+    "categories": [
+      "finance",
+      "productivity"
+    ],
+    "topics": [
+      "insights",
+      "forecasts",
+      "price-alerts"
+    ],
+    "version": "1.0.0",
+    "description": "Household spending reports, insights, projections, trends and LLM cost."
+  },
+  {
+    "slug": "shopping",
+    "name": "shopping",
+    "categories": [
+      "finance",
+      "lifestyle"
+    ],
+    "topics": [
+      "groceries",
+      "multi-store",
+      "price-comparison"
+    ],
+    "version": "1.0.0",
+    "description": "Manage the shopping list, smart plans, multi-store visits and purchase insights."
+  },
+  {
+    "slug": "stores",
+    "name": "stores",
+    "categories": [
+      "finance"
+    ],
+    "topics": [
+      "stores",
+      "prices",
+      "planning"
+    ],
+    "version": "1.0.0",
+    "description": "Manage stores and reference prices with unit comparisons, history and watches."
+  },
+  {
+    "slug": "flyers",
+    "name": "flyers",
+    "categories": [
+      "lifestyle",
+      "finance"
+    ],
+    "topics": [
+      "flyers",
+      "ocr",
+      "deals"
+    ],
+    "version": "1.0.0",
+    "description": "Scan flyer photos or PDFs into promos and integrate deals into plans."
+  },
+  {
+    "slug": "recipes",
+    "name": "recipes",
+    "categories": [
+      "lifestyle"
+    ],
+    "topics": [
+      "recipes",
+      "meal"
+    ],
+    "version": "1.0.0",
+    "description": "Suggest recipes from pantry inventory and expiries, and find missing ingredients."
+  },
+  {
+    "slug": "voice",
+    "name": "voice",
+    "categories": [
+      "communication",
+      "lifestyle"
+    ],
+    "topics": [
+      "voice",
+      "telephony"
+    ],
+    "version": "1.0.0",
+    "description": "Turn Telegram voice notes into purchase previews with pluggable transcription."
+  }
+]

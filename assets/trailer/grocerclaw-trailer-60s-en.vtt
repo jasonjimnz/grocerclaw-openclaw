@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:02.571
+What if your grocery assistant never sold your data?
+
+00:00:02.739 --> 00:00:05.534
+Meet GrocerClaw: complete control over your household
+
+00:00:05.395 --> 00:00:07.599
+spending, running one hundred percent locally.
+
+00:00:08.567 --> 00:00:10.433
+Snap a photo of any real receipt.
+
+00:00:10.608 --> 00:00:14.099
+Local OCR preprocessing and structured JSON extraction
+
+00:00:13.960 --> 00:00:17.053
+log every item, price, and category automatically.
+
+00:00:18.233 --> 00:00:20.553
+Everything runs right in your terminal, with price
+
+00:00:20.415 --> 00:00:23.349
+history, live monthly balance, and an audited undo
+
+00:00:23.210 --> 00:00:24.497
+down to the exact cent.
+
+00:00:27.233 --> 00:00:29.177
+Wake up to a daily Telegram digest:
+
+00:00:29.270 --> 00:00:34.478
+safe-to-spend pace, expiry warnings, price spikes, and
+
+00:00:37.133 --> 00:00:39.953
+Feed supermarket flyers to your local LLM to spot
+
+00:00:39.815 --> 00:00:44.453
+deals and build multi-store shopping plans, with zero
+
+00:00:46.667 --> 00:00:49.726
+Ask questions in plain English, cap your LLM costs,
+
+00:00:49.872 --> 00:00:52.181
+and keep everything isolated inside an OpenShell
+
+00:00:52.042 --> 00:00:52.874
+sandbox.
+
+00:00:54.047 --> 00:00:56.863
+Your receipts, your data, your hardware.
+
+00:00:56.713 --> 00:00:58.309
+Try it today on GitHub.
+

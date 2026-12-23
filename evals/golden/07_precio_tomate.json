@@ -1,0 +1,14 @@
+{
+  "id": "07_precio_tomate",
+  "question": "¿Cuánto cuesta el tomate en Mercadona y en Alcampo?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "Mercadona",
+    "Alcampo",
+    "1[.,]90?",
+    "1[.,]50?"
+  ],
+  "notes": "prices: tomate Mercadona 1,90 €; Alcampo 1,50 €."
+}

@@ -1,0 +1,76 @@
+# Sanitized OpenShell sandbox policy (private LAN IP redacted to RFC 5737 198.51.100.10)
+version: 1
+filesystem_policy:
+  include_workdir: true
+  read_only:
+    - /usr
+    - /lib
+    - /dev/urandom
+    - /app
+    - /etc
+    - /var/log
+    - /var/lib/dpkg
+    - /run/nvidia-persistenced
+  read_write:
+    - /tmp
+    - /dev/null
+    - /dev/pts
+    - /sandbox/.openclaw
+    - /sandbox/.nemoclaw
+    - /home/linuxbrew
+    - /dev/nvidiactl
+    - /dev/nvidia-uvm
+    - /dev/nvidia-uvm-tools
+    - /dev/nvidia-modeset
+    - /proc
+    - /dev/nvidia0
+landlock:
+  compatibility: best_effort
+process:
+  run_as_user: sandbox
+  run_as_group: sandbox
+network_policies:
+  managed_inference:
+    name: managed_inference
+    endpoints:
+      - host: inference.local
+        port: 443
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /**
+          - allow:
+              method: POST
+              path: /**
+    binaries:
+      - path: /usr/local/bin/openclaw
+      - path: /usr/local/bin/node
+      - path: /usr/bin/node
+      - path: /usr/bin/curl
+      - path: /usr/bin/python3
+  native_hosted_inference:
+    name: native_hosted_inference
+    endpoints:
+      - host: 198.51.100.10
+        port: 7000
+        protocol: rest
+        enforcement: enforce
+        rules:
+          - allow:
+              method: GET
+              path: /v1/models
+          - allow:
+              method: POST
+              path: /v1/chat/completions
+        allowed_ips:
+          - 198.51.100.10
+    binaries:
+      - path: /usr/local/bin/node
+      - path: /usr/bin/node
+      - path: /opt/hermes/.venv/bin/python
+      - path: /opt/hermes/.venv/bin/python3
+      - path: /opt/venv/bin/python3
+      - path: /usr/local/bin/curl
+      - path: /usr/bin/curl

@@ -1,0 +1,13 @@
+{
+  "id": "01_leftover_hogar",
+  "question": "¿Cuánto me queda del presupuesto Hogar este mes?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "350[.,]1",
+    "300",
+    "(116[.,]7|50[.,]1)"
+  ],
+  "notes": "F1 (refresco Ciclo 2, DB real 21/12): presupuesto global Hogar 300 EUR/mes; gastado 350,10 EUR (116,7 %, superado), te has pasado 50,10 EUR. Antes 105,86 quedaba con 194,14 (DB 17/12); los recibos reales del 20/12 cambiaron la DB de produccion."
+}

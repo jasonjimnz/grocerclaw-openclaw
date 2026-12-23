@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#3B82F6">
+  <title>GrocerClaw · Mini App</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="icon" type="image/png" href="/icon-192.png">
+  <link rel="apple-touch-icon" href="/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="/icon-192.png" alt="" class="brand-icon" width="32" height="32">
+      <div>
+        <h1>GrocerClaw</h1>
+        <p class="subtitle">Inventario y cesta desde el móvil</p>
+      </div>
+    </div>
+    <span id="conn-status" class="pill" aria-live="polite">Cargando…</span>
+  </header>
+
+  <nav class="tabs" aria-label="Vistas">
+    <button class="tab active" data-view="summary" type="button">Resumen</button>
+    <button class="tab" data-view="inventory" type="button">Inventario</button>
+    <button class="tab" data-view="cart" type="button">Cesta</button>
+    <button class="tab" data-view="flyers" type="button">Folletos</button>
+  </nav>
+
+  <main id="app" class="content">
+    <section id="view-summary" class="view active" aria-labelledby="title-summary">
+      <h2 id="title-summary">Resumen</h2>
+      <div id="summary-root" class="stack"><p class="muted">Cargando resumen…</p></div>
+    </section>
+
+    <section id="view-inventory" class="view" aria-labelledby="title-inventory">
+      <h2 id="title-inventory">Inventario</h2>
+      <label class="search-label" for="inventory-search">Buscar producto</label>
+      <input id="inventory-search" type="search" placeholder="Buscar por producto…" autocomplete="off">
+      <div id="inventory-root" class="stack"><p class="muted">Cargando inventario…</p></div>
+    </section>
+
+    <section id="view-cart" class="view" aria-labelledby="title-cart">
+      <h2 id="title-cart">Cesta</h2>
+      <div id="cart-root" class="stack"><p class="muted">Cargando cesta…</p></div>
+      <form id="cart-add-form" class="card form-card" autocomplete="off">
+        <h3>Añadir a la cesta</h3>
+        <div class="form-grid">
+          <label>Producto<input id="cart-product" name="product" required placeholder="p. ej. leche"></label>
+          <label>Cantidad<input id="cart-qty" name="qty" type="number" min="0.01" step="0.01" value="1"></label>
+          <label>Unidad
+            <select id="cart-unit" name="unit">
+              <option value="ud">ud</option>
+              <option value="kg">kg</option>
+              <option value="g">g</option>
+              <option value="l">l</option>
+              <option value="ml">ml</option>
+            </select>
+          </label>
+        </div>
+        <button class="btn primary" type="submit">Añadir a la cesta</button>
+        <p id="cart-form-msg" class="muted small" aria-live="polite"></p>
+      </form>
+      <div class="card agent-card">
+        <h3>Pedir al agente</h3>
+        <p class="muted small">Genera el texto para enviarlo por Telegram al agente; las compras y confirmaciones se hacen en el chat.</p>
+        <button id="agent-text-btn" class="btn" type="button">Pedir al agente</button>
+        <textarea id="agent-text" class="agent-text" rows="4" readonly placeholder="Pulsa «Pedir al agente» para generar el mensaje."></textarea>
+        <button id="copy-agent-btn" class="btn" type="button">Copiar texto</button>
+        <p id="agent-msg" class="muted small" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section id="view-flyers" class="view" aria-labelledby="title-flyers">
+      <h2 id="title-flyers">Folletos</h2>
+      <div id="flyers-root" class="stack"><p class="muted">Cargando folletos…</p></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Solo lectura + cesta · GrocerClaw local (sin nube)</p>
+  </footer>
+  <script src="/app.js" defer></script>
+</body>
+</html>

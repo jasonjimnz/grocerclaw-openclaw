@@ -1,0 +1,12 @@
+{
+  "id": "03_caduca_semana",
+  "question": "¿Qué productos caducan esta semana?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "leche",
+    "(19/12|hoy|mañana|1 d[ií]a|2 d[ií]as)"
+  ],
+  "notes": "Inventario: leche caduca 2026-12-19 (fecha fija; se acepta fecha o texto relativo)."
+}

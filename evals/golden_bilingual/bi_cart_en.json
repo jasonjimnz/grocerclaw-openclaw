@@ -1,0 +1,38 @@
+{
+  "id": "bi_cart_en",
+  "flow": "cart",
+  "expect_lang": "en",
+  "question": "Add 2 kg of tomate at 1.60 € to the shopping list.",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "tomate",
+    "3[.,]20",
+    "(added|add|done|list)"
+  ],
+  "notes": "Flujo cart EN: mismo item/precio que el caso ES (tomate 2 kg a 1,60 = 3,20 EUR).",
+  "assert_cli": [
+    {
+      "argv": [
+        "cart",
+        "list"
+      ],
+      "paths": {
+        "count": 1,
+        "items.0.product": "tomate",
+        "items.0.quantity": 2.0,
+        "items.0.unit": "kg",
+        "items.0.price": 1.6,
+        "items.0.line_total": 3.2,
+        "total": 3.2
+      }
+    }
+  ],
+  "cleanup_cli": [
+    [
+      "cart",
+      "clear"
+    ]
+  ]
+}

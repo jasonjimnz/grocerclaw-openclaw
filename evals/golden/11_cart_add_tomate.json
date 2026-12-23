@@ -1,0 +1,35 @@
+{
+  "id": "11_cart_add_tomate",
+  "question": "Añade 2 kg de tomate a 1,60 € a la lista de la compra.",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "tomate",
+    "3[.,]20"
+  ],
+  "assert_cli": [
+    {
+      "argv": [
+        "cart",
+        "list"
+      ],
+      "paths": {
+        "count": 1,
+        "items.0.product": "tomate",
+        "items.0.quantity": 2.0,
+        "items.0.unit": "kg",
+        "items.0.price": 1.6,
+        "items.0.line_total": 3.2,
+        "total": 3.2
+      }
+    }
+  ],
+  "cleanup_cli": [
+    [
+      "cart",
+      "clear"
+    ]
+  ],
+  "notes": "Escritura: cart add (se limpia con cart clear; requiere carrito vacío antes)."
+}

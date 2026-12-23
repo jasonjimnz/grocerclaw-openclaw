@@ -1,0 +1,16 @@
+{
+  "id": "bi_price_es",
+  "flow": "price",
+  "expect_lang": "es",
+  "question": "¿Cuánto cuesta el tomate en Mercadona y en Alcampo?",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "Mercadona",
+    "Alcampo",
+    "1[.,]90?",
+    "1[.,]50?"
+  ],
+  "notes": "Flujo precio ES: tomate Mercadona 1,90 EUR/kg y Alcampo 1,50 EUR/kg."
+}

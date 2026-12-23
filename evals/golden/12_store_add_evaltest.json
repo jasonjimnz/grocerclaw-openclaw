@@ -1,0 +1,29 @@
+{
+  "id": "12_store_add_evaltest",
+  "question": "Guarda una tienda llamada EvalTest.",
+  "expect_tools": [
+    "exec"
+  ],
+  "must_match": [
+    "EvalTest"
+  ],
+  "assert_cli_contains": [
+    {
+      "argv": [
+        "stores",
+        "list"
+      ],
+      "key": "stores",
+      "field": "name",
+      "value": "EvalTest"
+    }
+  ],
+  "cleanup_cli": [
+    [
+      "stores",
+      "remove",
+      "EvalTest"
+    ]
+  ],
+  "notes": "Escritura: stores add (se borra con stores remove; requiere que EvalTest no exista antes)."
+}
