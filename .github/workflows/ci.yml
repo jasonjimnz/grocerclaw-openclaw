@@ -31,6 +31,7 @@ jobs:
         run: |
           bash -n install.sh quickstart.sh verify.sh \
             deploy/bin/grocerclaw deploy/backup_nightly.sh \
+            deploy/clawhub_skills.sh \
             deploy/sandbox_bootstrap.sh deploy/sandbox/bootstrap_remote.sh \
             deploy/sandbox/wrapper-grocerclaw
 

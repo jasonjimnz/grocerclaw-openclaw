@@ -68,7 +68,8 @@ def test_soul_and_agents_bilingual_persona():
 
 
 def test_backup_and_sandbox_scripts_syntax():
-    for rel in ("deploy/backup_nightly.sh", "deploy/sandbox_bootstrap.sh",
+    for rel in ("deploy/backup_nightly.sh", "deploy/clawhub_skills.sh",
+                "deploy/sandbox_bootstrap.sh",
                 "deploy/sandbox/bootstrap_remote.sh",
                 "deploy/sandbox/wrapper-grocerclaw"):
         script = ROOT / rel

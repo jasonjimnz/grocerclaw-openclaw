@@ -18,11 +18,36 @@ runs the steps below manually after the GitHub repository is public.
 
 ```bash
 npm i -g clawhub
-clawhub login        # GitHub account (the owner's account)
+clawhub login        # GitHub device flow (or clawhub login --token <token>)
 clawhub whoami
 ```
 
-## Option A — CLI publish (recommended)
+## Maintained workflow (`deploy/clawhub_skills.sh`)
+
+Use [`deploy/clawhub_skills.sh`](../../deploy/clawhub_skills.sh) to keep all 9
+skills, `dist/clawhub/manifest.json`, GitHub source provenance, and ClawHub
+releases in sync:
+
+```bash
+# 1. Validate manifest <-> frontmatter, prompt audit gate, and ClawHub login
+./deploy/clawhub_skills.sh check
+
+# 2. Preview publishing all 9 skills (or a single skill) with GitHub provenance
+./deploy/clawhub_skills.sh dry-run
+./deploy/clawhub_skills.sh dry-run --skill receipts
+
+# 3. Bump semver atomically in SKILL.md + dist/clawhub/manifest.json
+./deploy/clawhub_skills.sh bump 1.0.1 --skill receipts
+
+# 4. Publish updated skill(s) after committing to main
+./deploy/clawhub_skills.sh publish --skill receipts --changelog "Improve vision-first receipt guidance"
+
+# 5. Or bulk-sync any modified skills automatically
+./deploy/clawhub_skills.sh sync --dry-run
+./deploy/clawhub_skills.sh sync --bump patch --changelog "Routine skill updates"
+```
+
+## Option A — Direct CLI publish (individual commands)
 
 Run from the repository root. First publish is `1.0.0`; `--dry-run` is
 available on `clawhub skill publish` if you want a preview. Categories and

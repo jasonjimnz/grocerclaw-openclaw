@@ -27,19 +27,26 @@ GrocerClaw ships **9 modular OpenClaw skills** under `skills/*/SKILL.md` paired 
 
 ---
 
-## Publishing to ClawHub
+## Publishing & Maintaining Skills on ClawHub
 
-All 9 skills are normalized for **ClawHub** (`version: 1.0.0`, MIT-0 compatible, zero personal paths or secrets):
+All 9 skills are normalized for **ClawHub** (`version: 1.0.0`, MIT-0 compatible, zero personal paths or secrets) and managed via the official `clawhub` CLI and [`deploy/clawhub_skills.sh`](https://github.com/jasonjimnz/grocerclaw-openclaw/blob/main/deploy/clawhub_skills.sh):
 
 ```bash
+# Install ClawHub CLI & authenticate once
 npm i -g clawhub
 clawhub login
 clawhub whoami
 
-# Example: publish a skill manually
-clawhub skill publish ./skills/expenses \
-  --categories finance,productivity \
-  --topics "groceries,budgeting,alerts,digest"
+# Validate all 9 skills against dist/clawhub/manifest.json + prompt audit gate
+./deploy/clawhub_skills.sh check
+
+# Preview or publish updates with GitHub source provenance
+./deploy/clawhub_skills.sh dry-run --skill receipts
+./deploy/clawhub_skills.sh bump 1.0.1 --skill receipts
+./deploy/clawhub_skills.sh publish --skill receipts --changelog "Update receipt flow"
+
+# Bulk-sync all modified skills
+./deploy/clawhub_skills.sh sync --dry-run
 ```
 
 See [`dist/clawhub/README.md`](https://github.com/jasonjimnz/grocerclaw-openclaw/blob/main/dist/clawhub/README.md) and [`dist/clawhub/manifest.json`](https://github.com/jasonjimnz/grocerclaw-openclaw/blob/main/dist/clawhub/manifest.json) for all 9 publish commands and metadata entries.
