@@ -12,6 +12,7 @@ dist/*
 *.zip
 *.tar.gz
 *.log
+!docs/evidence/openshell/ocsf_audit.log
 .env
 
 docker/volumes/

@@ -1,0 +1,145 @@
+# Sanitized OpenShell OCSF audit log (private LAN IP redacted to RFC 5737 198.51.100.10)
+[1797522335.918] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/node(1586) -> telemetry.openclaw.ai:443 [policy:- engine:opa] [reason:endpoint telemetry.openclaw.ai:443 is not allowed by any policy]
+[1797522338.364] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=1 network_activity_count=1 sandbox_name=grocerclaw
+[1797522703.987] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/local/bin/node(1586) -> telemetry.openclaw.ai:443 [policy:- engine:opa] [reason:endpoint telemetry.openclaw.ai:443 is not allowed by any policy]
+[1797522708.363] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=1 network_activity_count=1 sandbox_name=grocerclaw
+[1797522726.680] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522726.684] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522726.685] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522726.724] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/curl(47315) -> POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:l7]
+[1797522727.912] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/curl(47315) -> POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:opa]
+[1797522728.311] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522728.315] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522728.315] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522728.362] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=grocerclaw
+[1797522728.577] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522728.582] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522728.582] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522737.509] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522737.512] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522737.513] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522737.550] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/curl(47466) -> POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:l7]
+[1797522738.972] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/curl(47466) -> POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:opa]
+[1797522739.331] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522739.335] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522739.336] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522739.608] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522739.612] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522739.612] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522748.364] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=grocerclaw
+[1797522751.288] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522751.292] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522751.293] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522761.186] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522761.190] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522761.191] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522768.178] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522768.182] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522768.183] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522768.222] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(47852) -> example.com:443 [policy:- engine:opa] [reason:endpoint example.com:443 is not allowed by any policy]
+[1797522768.368] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=1 network_activity_count=1 sandbox_name=grocerclaw
+[1797522770.482] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522770.487] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522770.487] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522781.759] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522781.762] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522781.763] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522782.751] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522782.756] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522782.757] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522791.751] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522791.757] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522791.757] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522792.745] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522792.749] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522792.749] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522801.709] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522801.713] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522801.714] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522802.753] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522802.757] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522802.757] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522812.630] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522812.634] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522812.634] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522813.599] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522813.603] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522813.604] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522822.440] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522822.444] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522822.445] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522823.456] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522823.460] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522823.460] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522827.539] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522827.543] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522827.544] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522827.588] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/curl(48604) -> POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:l7]
+[1797522828.777] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED /usr/bin/curl(48604) -> POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:opa]
+[1797522829.131] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522829.135] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522829.135] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522829.385] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522829.388] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522829.389] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522838.363] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=grocerclaw
+[1797522842.566] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522842.571] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522842.572] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522844.240] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522844.244] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522844.244] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522844.283] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED /usr/bin/curl(48834) -> GET http://198.51.100.10:7000/v1/models [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:l7]
+[1797522844.368] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED /usr/bin/curl(48834) -> GET http://198.51.100.10:7000/v1/models [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:opa]
+[1797522846.239] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522846.243] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522846.244] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522846.284] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(48882) -> example.com:443 [policy:- engine:opa] [reason:endpoint example.com:443 is not allowed by any policy]
+[1797522848.188] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522848.192] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522848.193] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522848.236] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED /usr/bin/curl(48911) -> GET http://198.51.100.10:7001/v1/models [policy:- engine:opa] [reason:endpoint 198.51.100.10:7001 is not allowed by any policy]
+[1797522848.364] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=2 network_activity_count=3 sandbox_name=grocerclaw
+[1797522850.023] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522850.026] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522850.027] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522856.491] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522856.494] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522856.495] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522863.286] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(1586) -> 198.51.100.10:7000 [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:opa]
+[1797522863.291] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:l7]
+[1797522868.366] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=grocerclaw
+[1797522892.814] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(49399) -> example.com:443 [policy:- engine:opa] [reason:endpoint example.com:443 is not allowed by any policy]
+[1797522892.960] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(1586) -> 198.51.100.10:7000 [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:opa]
+[1797522892.971] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:l7]
+[1797522898.363] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=1 network_activity_count=2 sandbox_name=grocerclaw
+[1797522951.255] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522951.261] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522951.262] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522953.536] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522953.541] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522953.542] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522953.600] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED /usr/bin/curl(49975) -> GET http://198.51.100.10:7000/v1/models [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:l7]
+[1797522953.819] [sandbox] [OCSF ] [ocsf] HTTP:GET [INFO] ALLOWED /usr/bin/curl(49975) -> GET http://198.51.100.10:7000/v1/models [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:opa]
+[1797522956.084] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522956.088] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522956.089] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522956.127] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(50022) -> example.com:443 [policy:- engine:opa] [reason:endpoint example.com:443 is not allowed by any policy]
+[1797522958.129] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522958.133] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522958.134] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522958.177] [sandbox] [OCSF ] [ocsf] HTTP:GET [MED] DENIED /usr/bin/curl(50060) -> GET http://198.51.100.10:7001/v1/models [policy:- engine:opa] [reason:endpoint 198.51.100.10:7001 is not allowed by any policy]
+[1797522958.363] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=2 network_activity_count=3 sandbox_name=grocerclaw
+[1797522960.210] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522960.214] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522960.214] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522962.552] [sandbox] [OCSF ] [ocsf] SSH:OPEN [INFO] ALLOWED
+[1797522962.557] [sandbox] [OCSF ] [ocsf] CONFIG:APPLYING [INFO] Applying Landlock filesystem sandbox [abi:V2 compat:BestEffort ro:8 rw:13]
+[1797522962.558] [sandbox] [OCSF ] [ocsf] CONFIG:BUILT [INFO] Landlock ruleset built [rules_applied:20 skipped:1]
+[1797522966.088] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(1586) -> 198.51.100.10:7000 [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:opa]
+[1797522966.091] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:l7]
+[1797522968.363] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=0 network_activity_count=1 sandbox_name=grocerclaw
+[1797522971.799] [sandbox] [OCSF ] [ocsf] NET:OPEN [MED] DENIED /usr/bin/curl(50237) -> example.com:443 [policy:- engine:opa] [reason:endpoint example.com:443 is not allowed by any policy]
+[1797522971.872] [sandbox] [OCSF ] [ocsf] NET:OPEN [INFO] ALLOWED /usr/local/bin/node(1586) -> 198.51.100.10:7000 [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:opa]
+[1797522971.875] [sandbox] [OCSF ] [ocsf] HTTP:POST [INFO] ALLOWED POST http://198.51.100.10:7000/v1/chat/completions [policy:_provider_nemoclaw_custom_e76cd65fbc4a66410f3bc45aed367a9f_v1 engine:l7]
+[1797522978.364] [sandbox] [INFO ] [openshell_sandbox] Flushed activity summary to gateway denied_action_count=1 network_activity_count=2 sandbox_name=grocerclaw
