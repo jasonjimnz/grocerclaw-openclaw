@@ -8,7 +8,7 @@
 
 ![GrocerClaw](assets/cover.png)
 
-> **Documentation (EN / ES):** [GitHub Pages](https://jasonjimnz.github.io/grocerclaw-openclaw/) · [English Docs](docs/index.md) · [Documentación en Español](docs/es/index.md) · [60s Trailer (EN)](assets/trailer/grocerclaw-trailer-60s-en.mp4)
+> **Documentation (EN / ES):** [GitHub Pages](https://jasonjimnz.github.io/grocerclaw-openclaw/) · [English Docs](docs/index.md) · [Documentación en Español](docs/es/index.md) · [Dev.to Post](https://dev.to/jasonjimnz/grocerclaw-i-turned-my-paper-receipts-into-a-100-local-groceries-agent-locked-inside-nvidia-5ea9) · [60s Trailer (YouTube)](https://youtu.be/U-_PBsKrUZs)
 
 ## What is this?
 
@@ -238,7 +238,8 @@ Built for the [OpenClaw Challenge — Round 2](https://dev.to/challenges/opencla
 (track **All I Want for Clawmas** + sponsor track **North Pole Security** with
 NVIDIA OpenShell):
 
-- **60-second English trailer + subtitles:** [`assets/trailer/grocerclaw-trailer-60s-en.mp4`](assets/trailer/grocerclaw-trailer-60s-en.mp4) ([`.srt`](assets/trailer/grocerclaw-trailer-60s-en.srt) / [`.vtt`](assets/trailer/grocerclaw-trailer-60s-en.vtt))
+- **Dev.to submission post:** [GrocerClaw: I Turned My Paper Receipts Into a 100% Local Groceries Agent—Locked Inside NVIDIA OpenShell](https://dev.to/jasonjimnz/grocerclaw-i-turned-my-paper-receipts-into-a-100-local-groceries-agent-locked-inside-nvidia-5ea9)
+- **60-second English trailer:** [Watch on YouTube](https://youtu.be/U-_PBsKrUZs) · Local copy: [`assets/trailer/grocerclaw-trailer-60s-en.mp4`](assets/trailer/grocerclaw-trailer-60s-en.mp4) ([`.srt`](assets/trailer/grocerclaw-trailer-60s-en.srt) / [`.vtt`](assets/trailer/grocerclaw-trailer-60s-en.vtt))
 - **Terminal demo recording:** [`deploy/assets/demo/demo-terminal-grocerclaw.mp4`](deploy/assets/demo/demo-terminal-grocerclaw.mp4)
 - **ClawHub skills bundle:** [`skills/`](skills/) and [`dist/clawhub/README.md`](dist/clawhub/README.md)
 

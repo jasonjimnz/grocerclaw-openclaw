@@ -86,6 +86,7 @@ No GPU or LLM is required to try GrocerClaw: `./quickstart.sh` installs the runt
 
 GrocerClaw was built for the [OpenClaw Challenge — Round 2](https://dev.to/challenges/openclaw-2026-12-16) under track **All I Want for Clawmas** and the sponsor track **North Pole Security** (NVIDIA OpenShell).
 
-- **60-second English trailer:** [`assets/trailer/grocerclaw-trailer-60s-en.mp4`](https://github.com/jasonjimnz/grocerclaw-openclaw/blob/main/assets/trailer/grocerclaw-trailer-60s-en.mp4) (with `.srt` / `.vtt` subtitles)
+- **Dev.to article:** [GrocerClaw: I Turned My Paper Receipts Into a 100% Local Groceries Agent—Locked Inside NVIDIA OpenShell](https://dev.to/jasonjimnz/grocerclaw-i-turned-my-paper-receipts-into-a-100-local-groceries-agent-locked-inside-nvidia-5ea9)
+- **60-second English trailer:** [Watch on YouTube](https://youtu.be/U-_PBsKrUZs) · [`assets/trailer/grocerclaw-trailer-60s-en.mp4`](https://github.com/jasonjimnz/grocerclaw-openclaw/blob/main/assets/trailer/grocerclaw-trailer-60s-en.mp4) (with `.srt` / `.vtt` subtitles)
 - **Terminal demo clip:** [`deploy/assets/demo/demo-terminal-grocerclaw.mp4`](https://github.com/jasonjimnz/grocerclaw-openclaw/blob/main/deploy/assets/demo/demo-terminal-grocerclaw.mp4)
 - **Sanitized OpenShell evidence:** [Security & OpenShell Sandbox](security/openshell.md)
