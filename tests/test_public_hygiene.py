@@ -83,8 +83,10 @@ def test_clawhub_manifest_matches_skills():
     manifest = json.loads((ROOT / "dist" / "clawhub" / "manifest.json").read_text(encoding="utf-8"))
     assert len(manifest) == 9
     for entry in manifest:
-        skill = ROOT / "skills" / entry["slug"] / "SKILL.md"
-        assert skill.is_file(), f"Missing skill {entry['slug']}"
+        folder = entry.get("dir", entry["slug"])
+        assert entry["slug"].startswith("grocerclaw-"), entry["slug"]
+        skill = ROOT / "skills" / folder / "SKILL.md"
+        assert skill.is_file(), f"Missing skill {folder}"
         text = skill.read_text(encoding="utf-8")
         assert f"name: {entry['name']}" in text
         assert entry["description"] in text

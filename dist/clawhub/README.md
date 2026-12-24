@@ -54,30 +54,24 @@ available on `clawhub skill publish` if you want a preview. Categories and
 topics below are suggestions (max 3 categories, max 5 topics, <=48 chars
 each); adjust if desired, but keep `--version 1.0.0` for the first publish.
 
-| Skill | Categories | Topics | Exact command |
+| Folder | ClawHub Slug | Categories | Topics |
 |---|---|---|---|
-| `expenses` | `finance,productivity` | `groceries,budgeting,alerts,digest` | `clawhub skill publish <repo>/skills/expenses --categories finance,productivity --topics "groceries,budgeting,alerts,digest"` |
-| `inventory` | `productivity,lifestyle` | `stock,expiry,fridge` | `clawhub skill publish <repo>/skills/inventory --categories productivity,lifestyle --topics "stock,expiry,fridge"` |
-| `receipts` | `finance` | `ocr,budget,household` | `clawhub skill publish <repo>/skills/receipts --categories finance --topics "ocr,budget,household"` |
-| `reports` | `finance,productivity` | `insights,forecasts,price-alerts` | `clawhub skill publish <repo>/skills/reports --categories finance,productivity --topics "insights,forecasts,price-alerts"` |
-| `shopping` | `finance,lifestyle` | `groceries,multi-store,price-comparison` | `clawhub skill publish <repo>/skills/shopping --categories finance,lifestyle --topics "groceries,multi-store,price-comparison"` |
-| `stores` | `finance` | `stores,prices,planning` | `clawhub skill publish <repo>/skills/stores --categories finance --topics "stores,prices,planning"` |
-| `flyers` | `lifestyle,finance` | `flyers,ocr,deals` | `clawhub skill publish <repo>/skills/flyers --categories lifestyle,finance --topics "flyers,ocr,deals"` |
-| `recipes` | `lifestyle` | `recipes,meal` | `clawhub skill publish <repo>/skills/recipes --categories lifestyle --topics "recipes,meal"` |
-| `voice` | `communication,lifestyle` | `voice,telephony` | `clawhub skill publish <repo>/skills/voice --categories communication,lifestyle --topics "voice,telephony"` |
+| `skills/expenses` | `grocerclaw-expenses` | `finance,productivity` | `groceries,budgeting,alerts,digest` |
+| `skills/inventory` | `grocerclaw-inventory` | `productivity,lifestyle` | `stock,expiry,fridge` |
+| `skills/receipts` | `grocerclaw-receipts` | `finance` | `ocr,budget,household` |
+| `skills/reports` | `grocerclaw-reports` | `finance,productivity` | `insights,forecasts,price-alerts` |
+| `skills/shopping` | `grocerclaw-shopping` | `finance,lifestyle` | `groceries,multi-store,price-comparison` |
+| `skills/stores` | `grocerclaw-stores` | `finance` | `stores,prices,planning` |
+| `skills/flyers` | `grocerclaw-flyers` | `lifestyle,finance` | `flyers,ocr,deals` |
+| `skills/recipes` | `grocerclaw-recipes` | `lifestyle` | `recipes,meal` |
+| `skills/voice` | `grocerclaw-voice` | `communication,lifestyle` | `voice,telephony` |
 
-Concrete example (replace `<repo>` with the local clone path):
+Publish all 9 skills in one command (reads slugs, display names, versions,
+categories, topics, and GitHub commit provenance from
+`dist/clawhub/manifest.json`):
 
 ```bash
-clawhub skill publish <repo>/skills/expenses --categories finance,productivity --topics "groceries,budgeting,alerts,digest"
-clawhub skill publish <repo>/skills/inventory --categories productivity,lifestyle --topics "stock,expiry,fridge"
-clawhub skill publish <repo>/skills/receipts --categories finance --topics "ocr,budget,household"
-clawhub skill publish <repo>/skills/reports --categories finance,productivity --topics "insights,forecasts,price-alerts"
-clawhub skill publish <repo>/skills/shopping --categories finance,lifestyle --topics "groceries,multi-store,price-comparison"
-clawhub skill publish <repo>/skills/stores --categories finance --topics "stores,prices,planning"
-clawhub skill publish <repo>/skills/flyers --categories lifestyle,finance --topics "flyers,ocr,deals"
-clawhub skill publish <repo>/skills/recipes --categories lifestyle --topics "recipes,meal"
-clawhub skill publish <repo>/skills/voice --categories communication,lifestyle --topics "voice,telephony"
+./deploy/clawhub_skills.sh publish --changelog "Initial unified GrocerClaw 1.0.0 release"
 ```
 
 Notes:

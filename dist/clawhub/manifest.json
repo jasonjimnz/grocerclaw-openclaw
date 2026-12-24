@@ -1,7 +1,9 @@
 [
   {
-    "slug": "expenses",
+    "dir": "expenses",
+    "slug": "grocerclaw-expenses",
     "name": "expenses",
+    "display_name": "GrocerClaw Expenses",
     "categories": [
       "finance",
       "productivity"
@@ -16,8 +18,10 @@
     "description": "Track household expenses, budgets, alerts and the morning digest."
   },
   {
-    "slug": "inventory",
+    "dir": "inventory",
+    "slug": "grocerclaw-inventory",
     "name": "inventory",
+    "display_name": "GrocerClaw Inventory",
     "categories": [
       "productivity",
       "lifestyle"
@@ -31,8 +35,10 @@
     "description": "Track home inventory, stock thresholds and expiring items with suggestions."
   },
   {
-    "slug": "receipts",
+    "dir": "receipts",
+    "slug": "grocerclaw-receipts",
     "name": "receipts",
+    "display_name": "GrocerClaw Receipts",
     "categories": [
       "finance"
     ],
@@ -45,8 +51,10 @@
     "description": "Process receipt photos with OCR, LLM extraction, confirmation and itemized apply."
   },
   {
-    "slug": "reports",
+    "dir": "reports",
+    "slug": "grocerclaw-reports",
     "name": "reports",
+    "display_name": "GrocerClaw Reports",
     "categories": [
       "finance",
       "productivity"
@@ -60,8 +68,10 @@
     "description": "Household spending reports, insights, projections, trends and LLM cost."
   },
   {
-    "slug": "shopping",
+    "dir": "shopping",
+    "slug": "grocerclaw-shopping",
     "name": "shopping",
+    "display_name": "GrocerClaw Shopping",
     "categories": [
       "finance",
       "lifestyle"
@@ -75,8 +85,10 @@
     "description": "Manage the shopping list, smart plans, multi-store visits and purchase insights."
   },
   {
-    "slug": "stores",
+    "dir": "stores",
+    "slug": "grocerclaw-stores",
     "name": "stores",
+    "display_name": "GrocerClaw Stores",
     "categories": [
       "finance"
     ],
@@ -89,8 +101,10 @@
     "description": "Manage stores and reference prices with unit comparisons, history and watches."
   },
   {
-    "slug": "flyers",
+    "dir": "flyers",
+    "slug": "grocerclaw-flyers",
     "name": "flyers",
+    "display_name": "GrocerClaw Flyers",
     "categories": [
       "lifestyle",
       "finance"
@@ -104,8 +118,10 @@
     "description": "Scan flyer photos or PDFs into promos and integrate deals into plans."
   },
   {
-    "slug": "recipes",
+    "dir": "recipes",
+    "slug": "grocerclaw-recipes",
     "name": "recipes",
+    "display_name": "GrocerClaw Recipes",
     "categories": [
       "lifestyle"
     ],
@@ -117,8 +133,10 @@
     "description": "Suggest recipes from pantry inventory and expiries, and find missing ingredients."
   },
   {
-    "slug": "voice",
+    "dir": "voice",
+    "slug": "grocerclaw-voice",
     "name": "voice",
+    "display_name": "GrocerClaw Voice",
     "categories": [
       "communication",
       "lifestyle"
